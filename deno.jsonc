@@ -1,19 +1,22 @@
 {
-    "lock": false,
-    "fmt": {
-        "indentWidth": 4,
-        "proseWrap": "preserve",
-        "exclude": [
-            "./node_modules/",
-            "./out/",
-            "./package-lock.json"
-        ]
+  "lock": false,
+  "imports": {
+    "@std/assert": "jsr:@std/assert@^1.0.18",
+    "@std/testing": "jsr:@std/testing@^1.0.17",
+  },
+  "fmt": {
+    "indentWidth": 4,
+    "proseWrap": "preserve",
+    "exclude": ["./node_modules/", "./out/", "./package-lock.json"],
+  },
+  "lint": {
+    "exclude": ["./node_modules/", "./out/", "./package-lock.json"],
+    "rules": {
+      "exclude": ["no-import-prefix"],
     },
-    "lint": {
-        "exclude": [
-            "./node_modules/",
-            "./out/",
-            "./package-lock.json"
-        ]
-    }
+  },
+  "tasks": {
+    "test": "deno test --allow-all test/",
+    "test:watch": "deno test --allow-all --watch test/",
+  },
 }
